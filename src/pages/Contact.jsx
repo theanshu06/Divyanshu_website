@@ -1,0 +1,186 @@
+import { useState } from 'react'
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    message: '',
+  })
+
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    })
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    // Here you would normally send the form data to your backend
+    console.log('Form submitted:', formData)
+    setSubmitted(true)
+    setTimeout(() => setSubmitted(false), 3000)
+    setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+  }
+
+  return (
+    <main>
+      {/* Page Header */}
+      <header className="page-header">
+        <div className="container">
+          <h1>Get in Touch</h1>
+          <p>Contact us for quotes, information, or to discuss your fuel needs</p>
+        </div>
+      </header>
+
+      {/* Contact Section */}
+      <section className="section">
+        <div className="container">
+          <div style={{display: 'grid', gap: 'var(--sp-8)', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))'}}>
+            {/* Contact Information */}
+            <div>
+              <h3 style={{marginBottom: 'var(--sp-5)'}}>Contact Information</h3>
+              
+              <div style={{marginBottom: 'var(--sp-6)'}}>
+                <h4 style={{marginBottom: 'var(--sp-2)'}}>Factory</h4>
+                <p style={{color: 'var(--ink-soft)'}}>Kumarbagh Industrial Area<br />West Champaran, Bihar 845438</p>
+              </div>
+
+              <div style={{marginBottom: 'var(--sp-6)'}}>
+                <h4 style={{marginBottom: 'var(--sp-2)'}}>Office</h4>
+                <p style={{color: 'var(--ink-soft)'}}>Harsidhi<br />East Champaran, Bihar 845422</p>
+              </div>
+
+              <div style={{marginBottom: 'var(--sp-6)'}}>
+                <h4 style={{marginBottom: 'var(--sp-2)'}}>Phone</h4>
+                <a href="tel:+917257081803" style={{color: 'var(--rust-deep)', fontWeight: 600}}>+91 72570 81803</a>
+              </div>
+
+              <div style={{marginBottom: 'var(--sp-6)'}}>
+                <h4 style={{marginBottom: 'var(--sp-2)'}}>Email</h4>
+                <a href="mailto:skg.greenenergy@gmail.com" style={{color: 'var(--rust-deep)', fontWeight: 600}}>skg.greenenergy@gmail.com</a>
+              </div>
+
+              <div style={{marginBottom: 'var(--sp-6)'}}>
+                <h4 style={{marginBottom: 'var(--sp-2)'}}>Hours</h4>
+                <p style={{color: 'var(--ink-soft)'}}>Monday - Friday: 9:00 AM - 6:00 PM<br />Saturday: 9:00 AM - 2:00 PM<br />Sunday: Closed</p>
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <div>
+              <h3 style={{marginBottom: 'var(--sp-5)'}}>Send us a Message</h3>
+              
+              {submitted && (
+                <div style={{
+                  padding: 'var(--sp-4)',
+                  background: 'rgba(92, 107, 63, 0.1)',
+                  border: '1px solid var(--moss)',
+                  borderRadius: '8px',
+                  marginBottom: 'var(--sp-5)',
+                  color: 'var(--moss-deep)',
+                  fontWeight: 500,
+                }}>
+                  ✓ Thank you! We'll get back to you soon.
+                </div>
+              )}
+
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <div className="form-group">
+                  <label htmlFor="name">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="email">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="your@email.com"
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="phone">Phone</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 XXX XXX XXXX"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="company">Company</label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleChange}
+                    placeholder="Your company name"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="message">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Tell us about your needs and we'll get back to you with a quote."
+                    required
+                  />
+                </div>
+
+                <div className="form-submit">
+                  <button type="submit" className="btn btn-primary">Send Message</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="section on-cream">
+        <div className="container">
+          <h2 style={{marginBottom: 'var(--sp-5)', textAlign: 'center'}}>Our Location</h2>
+          <div style={{
+            width: '100%',
+            height: '400px',
+            background: 'var(--parchment-deep)',
+            borderRadius: '12px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: 'var(--ink-soft)',
+            fontSize: 'var(--text-lg)',
+            fontWeight: 500,
+          }}>
+            📍 Kumarbagh Industrial Area, West Champaran, Bihar 845438
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
