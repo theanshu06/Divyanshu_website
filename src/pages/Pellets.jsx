@@ -15,7 +15,7 @@ export default function Pellets() {
           <div className="grid-2">
             <div className="art-frame">
               <img 
-                src="https://images.unsplash.com/photo-1486480183519-e21cc028cb29?w=600&h=450&fit=crop"
+                src="/images/products/pellets-product-outdoor.jpg"
                 alt="Biomass Pellets"
               />
             </div>

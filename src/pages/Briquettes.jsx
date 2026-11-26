@@ -15,7 +15,7 @@ export default function Briquettes() {
           <div className="grid-2 reverse">
             <div className="art-frame">
               <img 
-                src="https://images.unsplash.com/photo-1569163139394-de4798aa62b3?w=600&h=450&fit=crop"
+                src="/images/products/briquettes-product.webp"
                 alt="Biomass Briquettes"
               />
             </div>
