@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CONTACT_EMAIL } from '../config/contact'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -62,7 +63,7 @@ export default function Contact() {
 
               <div style={{marginBottom: 'var(--sp-6)'}}>
                 <h4 style={{marginBottom: 'var(--sp-2)'}}>Email</h4>
-                <a href="mailto:skg.greenenergy@gmail.com" style={{color: 'var(--rust-deep)', fontWeight: 600}}>skg.greenenergy@gmail.com</a>
+                <a href={`mailto:${CONTACT_EMAIL}`} style={{color: 'var(--rust-deep)', fontWeight: 600}}>{CONTACT_EMAIL}</a>
               </div>
 
               <div style={{marginBottom: 'var(--sp-6)'}}>

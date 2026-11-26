@@ -1,4 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
+import { CONTACT_EMAIL } from '../config/contact'
 
 export default function Footer() {
   return (
@@ -42,7 +43,7 @@ export default function Footer() {
               <p><strong>Factory:</strong><br />Kumarbagh Industrial Area,<br />West Champaran, Bihar 845438</p>
               <p><strong>Office:</strong><br />Harsidhi, East Champaran,<br />Bihar 845422</p>
               <a href="tel:+917257081803">+91 72570 81803</a>
-              <a href="mailto:skg.greenenergy@gmail.com">skg.greenenergy@gmail.com</a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             </div>
           </div>
         </div>
