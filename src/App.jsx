@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -10,7 +10,7 @@ import Briquettes from './pages/Briquettes'
 import Gallery from './pages/Gallery'
 import FAQs from './pages/FAQs'
 import Contact from './pages/Contact'
-import { initScrollReveal, initCounterAnimation, initParallax } from './utils/scrollReveal'
+import { createScrollReveal, createCounterAnimation, initParallax, initPointerEffects } from './utils/scrollReveal'
 import './styles.css'
 import './styles/header.css'
 import './styles/footer.css'
@@ -18,74 +18,52 @@ import './styles/pages.css'
 import './App.css'
 
 function App() {
+  const location = useLocation()
+  const revealRef = useRef(null)
+  const countersRef = useRef(null)
+
+  // Build the animation controllers once for the life of the app.
   useEffect(() => {
-    // Initialize scroll reveal animations
-    initScrollReveal()
-    initCounterAnimation()
-    
-    // Initialize parallax effects for hero section
+    const reveal = createScrollReveal()
+    const counters = createCounterAnimation()
     const cleanupParallax = initParallax()
+    const cleanupPointer = initPointerEffects()
 
-    // Add reveal class to elements that should animate
-    const addRevealClass = () => {
-      // Add to value items
-      document.querySelectorAll('.value-item').forEach((el, index) => {
-        el.classList.add('reveal', 'reveal-up')
-        el.style.transitionDelay = `${index * 0.08}s`
-      })
+    revealRef.current = reveal
+    countersRef.current = counters
 
-      // Add to advantage rows
-      document.querySelectorAll('.advantage-row').forEach((el, index) => {
-        el.classList.add('reveal', 'reveal-up')
-        el.style.transitionDelay = `${index * 0.08}s`
-      })
-
-      // Add to process steps
-      document.querySelectorAll('.process-step').forEach((el, index) => {
-        el.classList.add('reveal', 'reveal-up')
-        el.style.transitionDelay = `${index * 0.08}s`
-      })
-
-      // Add to gallery items
-      document.querySelectorAll('.gallery-item, .gallery-card').forEach((el, index) => {
-        el.classList.add('reveal', 'reveal-scale')
-        el.style.transitionDelay = `${index * 0.08}s`
-      })
-
-      // Add to product cards
-      document.querySelectorAll('.product-card, .art-frame').forEach((el) => {
-        el.classList.add('reveal')
-      })
-
-      // Add to industry cells
-      document.querySelectorAll('.industry-cell').forEach((el, index) => {
-        el.classList.add('reveal', 'reveal-scale')
-        el.style.transitionDelay = `${index * 0.08}s`
-      })
-
-      // Add to stats
-      document.querySelectorAll('.stat').forEach((el, index) => {
-        el.classList.add('reveal', 'reveal-up')
-        el.style.transitionDelay = `${index * 0.08}s`
-      })
-    }
-
-    // Run on initial load
-    addRevealClass()
-
-    // Also run on route changes
-    const timer = setTimeout(addRevealClass, 100)
     return () => {
-      clearTimeout(timer)
-      if (cleanupParallax) {
-        cleanupParallax()
-      }
+      reveal.destroy()
+      counters.destroy()
+      revealRef.current = null
+      countersRef.current = null
+      if (cleanupParallax) cleanupParallax()
+      if (cleanupPointer) cleanupPointer()
     }
   }, [])
+
+  // Re-scan after every route change. A newly rendered page needs its
+  // elements tagged and observed; previously this only ever ran on a full
+  // page load, so navigating within the site produced no animation at all.
+  useEffect(() => {
+    // 'instant', not 'auto': 'auto' defers to CSS scroll-behavior, which is
+    // `smooth` here — the page would glide up from the previous scroll
+    // position and trip every reveal on the way, firing them all at once.
+    window.scrollTo({ top: 0, behavior: 'instant' })
+
+    const frame = requestAnimationFrame(() => {
+      revealRef.current?.refresh()
+      countersRef.current?.refresh()
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [location.pathname])
 
   return (
     <>
       <Header />
+      {/* keyed on the path so the entrance animation replays per navigation */}
+      <div className="page-shell" key={location.pathname}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -96,6 +74,7 @@ function App() {
         <Route path="/faqs" element={<FAQs />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+      </div>
       <Footer />
     </>
   )

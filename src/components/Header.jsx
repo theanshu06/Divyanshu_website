@@ -7,6 +7,31 @@ export default function Header() {
   const headerRef = useRef(null)
   const location = useLocation()
 
+  // Publish the header's real height as --header-h so the hero can pull itself
+  // up by exactly that much (no gap above it) at any breakpoint.
+  useEffect(() => {
+    const headerEl = headerRef.current
+    if (!headerEl) return
+
+    const syncHeight = () => {
+      const h = headerEl.getBoundingClientRect().height
+      if (h > 0) {
+        document.documentElement.style.setProperty('--header-h', `${h}px`)
+      }
+    }
+
+    syncHeight()
+
+    const observer = new ResizeObserver(syncHeight)
+    observer.observe(headerEl)
+    window.addEventListener('resize', syncHeight)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', syncHeight)
+    }
+  }, [])
+
   useEffect(() => {
     const headerEl = headerRef.current
     if (!headerEl) return
@@ -14,7 +39,13 @@ export default function Header() {
     const handleScroll = () => {
       const scrollPosition = window.scrollY || document.documentElement.scrollTop
       const isHome = location.pathname === '/'
-      
+
+      // reading progress along the bottom edge of the header
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight
+      const progress = scrollable > 0 ? (scrollPosition / scrollable) * 100 : 0
+      headerEl.style.setProperty('--progress', `${Math.min(progress, 100)}%`)
+
       if (isHome && scrollPosition > 100) {
         headerEl.classList.add('scrolled')
       } else if (isHome && scrollPosition <= 100) {
@@ -47,8 +78,14 @@ export default function Header() {
                 style={{height: '50px', objectFit: 'contain'}}
               />
               <div style={{display: 'flex', flexDirection: 'column', lineHeight: 1}}>
-                <span style={{fontSize: '14px', fontWeight: 600, color: 'inherit'}}>Shree Kuber Gayatri</span>
-                <span style={{fontSize: '11px', color: 'inherit', opacity: 0.9}}>GREEN ENERGY PVT. LTD.</span>
+                {/* The colours come from .logo-text/.logo-subtext, which already
+                    flip from pale (over the hero photo) to dark (once the header
+                    gains its cream background). `color: inherit` bypassed that
+                    and resolved to the body's dark ink in both states, leaving
+                    the wordmark unreadable against the hero. The sizes stay
+                    inline so the header keeps its current proportions. */}
+                <span className="logo-text" style={{fontSize: '14px', fontWeight: 600}}>Shree Kuber Gayatri</span>
+                <span className="logo-subtext" style={{fontSize: '11px', opacity: 0.9}}>GREEN ENERGY PVT. LTD.</span>
               </div>
             </RouterLink>
           </div>
@@ -92,6 +129,7 @@ export default function Header() {
           </nav>
         </div>
       </div>
+      <div className="scroll-progress"><span /></div>
     </header>
   )
 }

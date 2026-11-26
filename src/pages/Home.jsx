@@ -1,22 +1,18 @@
+import HeroScene from '../components/HeroScene'
+import StoryVideo from '../components/StoryVideo'
+
 export default function Home() {
   return (
     <main>
       {/* Hero Section */}
       <section className="hero">
-        <div className="scene-overlay"></div>
-        <div className="hero-scene">
-          <img 
-            src="/images/hero/ear-cereals-infructescence-staple-food-162769.jpeg" 
-            alt="Green Energy" 
-            className="is-active"
-          />
-        </div>
+        <HeroScene />
         <div className="container">
           <div className="hero-copy">
             <span className="eyebrow">BIOMASS PELLETS & BRIQUETTES</span>
-            <h1>
-              Fuelling Industry.<br />
-              <em>Empowering Farmers.</em>
+            <h1 className="hero-title">
+              <span className="line"><span>Fuelling Industry.</span></span>
+              <span className="line"><span><em>Empowering Farmers.</em></span></span>
             </h1>
             <p className="lead">
               We turn leftover crop residue from local farms into clean-burning biomass pellets and briquettes — dependable fuel for your boiler, fair value for the farmer who grew it.
@@ -106,14 +102,14 @@ export default function Home() {
                 <span className="eyebrow" style={{color: 'var(--wheat-deep)'}}>Product</span>
                 <h3>Biomass Pellets</h3>
                 <p>Compressed pellets made from agricultural waste. Perfect for boilers, furnaces, and industrial heating systems. Uniform size ensures consistent burning.</p>
-                <div className="value-strip" style={{marginTop: 'var(--sp-5)'}}>
-                  <div className="value-item" style={{borderTop: 'none', paddingTop: 0}}>
-                    <strong style={{display: 'block', marginBottom: '0.3rem'}}>Size</strong>
-                    <p style={{margin: 0}}>6-8mm</p>
+                <div className="spec-list compact">
+                  <div className="spec-item">
+                    <strong>Size</strong>
+                    <span>6-8mm</span>
                   </div>
-                  <div className="value-item" style={{borderTop: 'none', paddingTop: 0}}>
-                    <strong style={{display: 'block', marginBottom: '0.3rem'}}>GCV</strong>
-                    <p style={{margin: 0}}>4000-4200 kcal/kg</p>
+                  <div className="spec-item">
+                    <strong>GCV</strong>
+                    <span>4000-4200 kcal/kg</span>
                   </div>
                 </div>
                 <a href="/pellets" className="btn btn-primary" style={{marginTop: 'var(--sp-5)'}}>Learn More</a>
@@ -132,14 +128,14 @@ export default function Home() {
                 <span className="eyebrow" style={{color: 'var(--rust-deep)'}}>Product</span>
                 <h3>Biomass Briquettes</h3>
                 <p>High-density fuel made from compressed agricultural waste. Ideal for industrial furnaces and heating. Higher burn time and energy density than pellets.</p>
-                <div className="value-strip" style={{marginTop: 'var(--sp-5)'}}>
-                  <div className="value-item" style={{borderTop: 'none', paddingTop: 0}}>
-                    <strong style={{display: 'block', marginBottom: '0.3rem'}}>Size</strong>
-                    <p style={{margin: 0}}>40x40x50mm</p>
+                <div className="spec-list compact">
+                  <div className="spec-item">
+                    <strong>Size</strong>
+                    <span>40x40x50mm</span>
                   </div>
-                  <div className="value-item" style={{borderTop: 'none', paddingTop: 0}}>
-                    <strong style={{display: 'block', marginBottom: '0.3rem'}}>GCV</strong>
-                    <p style={{margin: 0}}>4500-4800 kcal/kg</p>
+                  <div className="spec-item">
+                    <strong>GCV</strong>
+                    <span>4500-4800 kcal/kg</span>
                   </div>
                 </div>
                 <a href="/briquettes" className="btn btn-primary" style={{marginTop: 'var(--sp-5)'}}>Learn More</a>
@@ -181,6 +177,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Brand film — the same farm-to-furnace journey the process list
+          describes above, in fifteen seconds */}
+      <StoryVideo />
 
       {/* CTA Section */}
       <section className="section on-cream">

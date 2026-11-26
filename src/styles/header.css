@@ -137,7 +137,7 @@
 
   .nav {
     position: absolute;
-    top: 90px;
+    top: var(--header-h);
     left: 0;
     right: 0;
     background: var(--paper);

@@ -4,8 +4,11 @@
   box-sizing: border-box;
 }
 
+/* min-height, not height: a fixed `height: 100%` turns <body> into its own
+   scroll container, so the window never scrolls and scroll listeners
+   (and the sticky header's scrolled state) never fire. */
 html, body, #root {
-  height: 100%;
+  min-height: 100%;
   width: 100%;
 }
 

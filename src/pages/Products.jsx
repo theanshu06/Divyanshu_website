@@ -70,32 +70,12 @@ export default function Products() {
               { name: 'Residential Heating', icon: '🏠', img: 'industry-residential-heating.jpg' },
               { name: 'Steam & Power Plants', icon: '⚡', img: 'industry-power-plants.jpg' },
             ].map((industry, index) => (
-              <div key={index} style={{
-                overflow: 'hidden',
-                borderRadius: '12px',
-                position: 'relative',
-                height: '180px',
-              }} className="industry-cell">
-                <img 
+              <div key={index} className="industry-cell has-photo">
+                <img
                   src={`/images/industries/${industry.img}`}
                   alt={industry.name}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                  }}
                 />
-                <div style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: 'rgba(0, 0, 0, 0.5)',
-                  display: 'flex',
-                  alignItems: 'flex-end',
-                  padding: 'var(--sp-4)',
-                  color: 'white',
-                }}>
-                  <p style={{fontWeight: 600, margin: 0, fontSize: '0.95rem'}}>{industry.name}</p>
-                </div>
+                <span>{industry.name}</span>
               </div>
             ))}
           </div>

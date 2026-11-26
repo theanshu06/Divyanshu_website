@@ -64,6 +64,27 @@
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 
+/* Narrow variant, for the spec pair inside a home-page product card.
+   The default 150px track is wider than that card's text column, which
+   would force the specs to stack. */
+.spec-list.compact {
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: var(--sp-2);
+}
+
+.spec-list.compact .spec-item {
+  padding: var(--sp-2);
+}
+
+.spec-list.compact .spec-item strong {
+  font-size: 0.72rem;
+  margin-bottom: 0.25rem;
+}
+
+.spec-list.compact .spec-item span {
+  font-size: 0.9rem;
+}
+
 .spec-item {
   padding: var(--sp-3);
   background: var(--parchment);
