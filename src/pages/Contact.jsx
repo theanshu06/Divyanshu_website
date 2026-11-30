@@ -1,16 +1,24 @@
 import { useState } from 'react'
-import { CONTACT_EMAIL } from '../config/contact'
+import { CONTACT_EMAIL, CONTACT_FORM_ENDPOINT } from '../config/contact'
+
+const FACTORY_ADDRESS = 'Kumarbagh Industrial Area, West Champaran, Bihar 845438'
+
+const EMPTY_FORM = { name: '', email: '', phone: '', company: '', message: '', website: '' }
+
+const noticeStyle = (ok) => ({
+  padding: 'var(--sp-4)',
+  background: ok ? 'rgba(92, 107, 63, 0.1)' : 'rgba(180, 77, 31, 0.08)',
+  border: `1px solid ${ok ? 'var(--moss)' : 'var(--rust)'}`,
+  borderRadius: '8px',
+  marginBottom: 'var(--sp-5)',
+  color: ok ? 'var(--moss-deep)' : 'var(--rust-deep)',
+  fontWeight: 500,
+})
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    message: '',
-  })
-
-  const [submitted, setSubmitted] = useState(false)
+  const [formData, setFormData] = useState(EMPTY_FORM)
+  // idle | sending | sent | error
+  const [status, setStatus] = useState('idle')
 
   const handleChange = (e) => {
     setFormData({
@@ -19,13 +27,32 @@ export default function Contact() {
     })
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // Here you would normally send the form data to your backend
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    setTimeout(() => setSubmitted(false), 3000)
-    setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+    if (status === 'sending') return
+
+    if (!CONTACT_FORM_ENDPOINT) {
+      setStatus('error')
+      return
+    }
+
+    setStatus('sending')
+    try {
+      // text/plain keeps this a "simple" request, so the browser sends it
+      // straight to Apps Script without a CORS preflight it can't answer.
+      const res = await fetch(CONTACT_FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(formData),
+      })
+      const result = await res.json()
+      if (!result.ok) throw new Error(result.error || 'Submission failed')
+      setStatus('sent')
+      setFormData(EMPTY_FORM)
+    } catch (err) {
+      console.error('Contact form error:', err)
+      setStatus('error')
+    }
   }
 
   return (
@@ -76,21 +103,32 @@ export default function Contact() {
             <div>
               <h3 style={{marginBottom: 'var(--sp-5)'}}>Send us a Message</h3>
               
-              {submitted && (
-                <div style={{
-                  padding: 'var(--sp-4)',
-                  background: 'rgba(92, 107, 63, 0.1)',
-                  border: '1px solid var(--moss)',
-                  borderRadius: '8px',
-                  marginBottom: 'var(--sp-5)',
-                  color: 'var(--moss-deep)',
-                  fontWeight: 500,
-                }}>
-                  ✓ Thank you! We'll get back to you soon.
+              {status === 'sent' && (
+                <div role="status" style={noticeStyle(true)}>
+                  ✓ Thank you! Your message has been sent. We'll get back to you soon.
+                </div>
+              )}
+              {status === 'error' && (
+                <div role="alert" style={noticeStyle(false)}>
+                  Sorry, your message couldn't be sent. Please email us at{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} style={{color: 'inherit'}}>{CONTACT_EMAIL}</a>{' '}
+                  or call <a href="tel:+917257081803" style={{color: 'inherit'}}>+91 72570 81803</a>.
                 </div>
               )}
 
               <form className="contact-form" onSubmit={handleSubmit}>
+                {/* Honeypot: hidden from people, filled by spam bots, and
+                    rejected by the Apps Script. */}
+                <input
+                  type="text"
+                  name="website"
+                  value={formData.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0}}
+                />
                 <div className="form-group">
                   <label htmlFor="name">Name</label>
                   <input
@@ -154,7 +192,9 @@ export default function Contact() {
                 </div>
 
                 <div className="form-submit">
-                  <button type="submit" className="btn btn-primary">Send Message</button>
+                  <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+                    {status === 'sending' ? 'Sending…' : 'Send Message'}
+                  </button>
                 </div>
               </form>
             </div>
@@ -166,20 +206,38 @@ export default function Contact() {
       <section className="section on-cream">
         <div className="container">
           <h2 style={{marginBottom: 'var(--sp-5)', textAlign: 'center'}}>Our Location</h2>
+          {/* Keyless Google Maps embed, searched by address. To pin an exact
+              spot, swap the q= value for "lat,lng". */}
           <div style={{
             width: '100%',
             height: '400px',
             background: 'var(--parchment-deep)',
             borderRadius: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--ink-soft)',
-            fontSize: 'var(--text-lg)',
-            fontWeight: 500,
+            overflow: 'hidden',
+            border: '1px solid var(--line)',
           }}>
-            📍 Kumarbagh Industrial Area, West Champaran, Bihar 845438
+            <iframe
+              title="Gayatri Green Energy factory location on Google Maps"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(FACTORY_ADDRESS)}&output=embed`}
+              width="100%"
+              height="100%"
+              style={{border: 0, display: 'block'}}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
+          <p style={{textAlign: 'center', margin: 'var(--sp-4) auto 0', color: 'var(--ink-soft)'}}>
+            📍 {FACTORY_ADDRESS} ·{' '}
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FACTORY_ADDRESS)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{color: 'var(--rust-deep)', fontWeight: 600}}
+            >
+              Open in Google Maps →
+            </a>
+          </p>
         </div>
       </section>
     </main>

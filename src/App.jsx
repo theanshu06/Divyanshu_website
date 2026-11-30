@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import ChatBot from './components/ChatBot'
 import Home from './pages/Home'
 import About from './pages/About'
 import Products from './pages/Products'
@@ -76,6 +77,7 @@ function App() {
       </Routes>
       </div>
       <Footer />
+      <ChatBot />
     </>
   )
 }

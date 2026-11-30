@@ -8,3 +8,18 @@
 
 // Temporary: a personal address, to be swapped for the company inbox later.
 export const CONTACT_EMAIL = 'theanshu415@gmail.com'
+
+// The Google Apps Script web-app URL that saves contact-form enquiries to
+// Google Sheets and emails them to you. Paste the URL you get when you deploy
+// google-apps-script/Code.gs (see SETUP_GOOGLE_SHEET.md). It ends in /exec.
+// While it is empty, the form tells visitors to email or call instead.
+export const CONTACT_FORM_ENDPOINT = ''
+
+// WhatsApp number used by the chat widget, digits only with country code
+// (the format wa.me links need). Currently the same as the phone line.
+export const WHATSAPP_NUMBER = '917257081803'
+
+export function whatsappLink(message = '') {
+  const text = message ? `?text=${encodeURIComponent(message)}` : ''
+  return `https://wa.me/${WHATSAPP_NUMBER}${text}`
+}

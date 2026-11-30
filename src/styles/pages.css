@@ -16,6 +16,10 @@
 .page-header p {
   color: rgba(248, 242, 227, 0.8);
   font-size: var(--text-lg);
+  /* The global `p` rule caps width at 62ch; centre that box too, or the
+     subtitle hugs the left edge under a centred heading. */
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .two-column-layout {
