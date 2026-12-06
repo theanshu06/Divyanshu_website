@@ -19,6 +19,9 @@ export default function Contact() {
   const [formData, setFormData] = useState(EMPTY_FORM)
   // idle | sending | sent | error
   const [status, setStatus] = useState('idle')
+  // A specific reason from the server (e.g. invalid email), shown instead of
+  // the generic failure message.
+  const [serverError, setServerError] = useState('')
 
   const handleChange = (e) => {
     setFormData({
@@ -37,6 +40,7 @@ export default function Contact() {
     }
 
     setStatus('sending')
+    setServerError('')
     try {
       // text/plain keeps this a "simple" request, so the browser sends it
       // straight to Apps Script without a CORS preflight it can't answer.
@@ -46,7 +50,10 @@ export default function Contact() {
         body: JSON.stringify(formData),
       })
       const result = await res.json()
-      if (!result.ok) throw new Error(result.error || 'Submission failed')
+      if (!result.ok) {
+        if (typeof result.error === 'string') setServerError(result.error.slice(0, 200))
+        throw new Error(result.error || 'Submission failed')
+      }
       setStatus('sent')
       setFormData(EMPTY_FORM)
     } catch (err) {
@@ -110,7 +117,8 @@ export default function Contact() {
               )}
               {status === 'error' && (
                 <div role="alert" style={noticeStyle(false)}>
-                  Sorry, your message couldn't be sent. Please email us at{' '}
+                  {serverError ? `${serverError} ` : "Sorry, your message couldn't be sent. "}
+                  You can also email us at{' '}
                   <a href={`mailto:${CONTACT_EMAIL}`} style={{color: 'inherit'}}>{CONTACT_EMAIL}</a>{' '}
                   or call <a href="tel:+917257081803" style={{color: 'inherit'}}>+91 72570 81803</a>.
                 </div>
@@ -134,6 +142,8 @@ export default function Contact() {
                   <input
                     type="text"
                     id="name"
+                    autoComplete="name"
+                    maxLength={100}
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
@@ -147,6 +157,8 @@ export default function Contact() {
                   <input
                     type="email"
                     id="email"
+                    autoComplete="email"
+                    maxLength={150}
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -160,6 +172,10 @@ export default function Contact() {
                   <input
                     type="tel"
                     id="phone"
+                    autoComplete="tel"
+                    pattern="[0-9+\(\)\-.\s]{6,30}"
+                    title="Digits, spaces and + ( ) - only"
+                    maxLength={30}
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
@@ -172,6 +188,8 @@ export default function Contact() {
                   <input
                     type="text"
                     id="company"
+                    autoComplete="organization"
+                    maxLength={150}
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
@@ -183,6 +201,7 @@ export default function Contact() {
                   <label htmlFor="message">Message</label>
                   <textarea
                     id="message"
+                    maxLength={3000}
                     name="message"
                     value={formData.message}
                     onChange={handleChange}

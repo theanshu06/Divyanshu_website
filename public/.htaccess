@@ -1,15 +1,49 @@
 # Apache config for shared hosting (HostingRaja / cPanel).
 # Vite copies this file into dist/, so it is uploaded with the site.
 
+# ---------------------------------------------------------------------------
+# Basics: no folder listings, no server version in error pages.
+# ---------------------------------------------------------------------------
 Options -Indexes
+ServerSignature Off
+FileETag None
 
+# ---------------------------------------------------------------------------
+# Block files that must never be served, in case one is ever uploaded by
+# mistake: dotfiles (.git, .env, .htpasswd ...), source code, configs,
+# backups, archives, logs and databases.
+# ---------------------------------------------------------------------------
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
+  # Dotfiles and dot-folders, except /.well-known (needed for the SSL
+  # certificate to be issued and renewed).
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+<FilesMatch "(?i)\.(env|ini|log|sh|sql|sqlite|db|bak|backup|old|orig|swp|tmp|dist|config|conf|ya?ml|toml|lock|md|map|jsx|ts|tsx|gs|php[0-9]?|phtml|zip|tar|gz|tgz|rar|7z)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(package(-lock)?\.json|composer\.(json|lock)|vite\.config\.js|web\.config|Code\.gs)$">
+  Require all denied
+</FilesMatch>
+
+# Only the methods a static site needs.
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|OPTIONS)$
+  RewriteRule ^ - [F,L]
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Routing.
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
   # Force HTTPS. Uncomment ONLY after the SSL certificate is active in cPanel,
   # otherwise the site will stop opening.
   # RewriteCond %{HTTPS} off
+  # RewriteCond %{REQUEST_URI} !^/\.well-known/
   # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # React Router: any path that is not a real file or folder gets index.html,
@@ -19,13 +53,52 @@ Options -Indexes
   RewriteRule ^ index.html [L]
 </IfModule>
 
-# Compress text files.
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+# ---------------------------------------------------------------------------
+# Security headers.
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+  Header unset Server
+
+  # Content Security Policy: the browser may only load code, styles, fonts,
+  # frames and connections from the sources listed here. Anything injected
+  # from elsewhere is refused.
+  #   fonts.googleapis.com / fonts.gstatic.com  -> Google Fonts
+  #   script.google.com / *.googleusercontent.com -> contact form (Apps Script)
+  #   www.google.com / maps.google.com           -> map on the Contact page
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+  # Nobody can show this site inside their own page (clickjacking).
+  Header always set X-Frame-Options "DENY"
+  # Browsers must not guess file types (stops disguised scripts).
+  Header always set X-Content-Type-Options "nosniff"
+  # Other sites only see the domain a visitor came from, never the full URL.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # The site never needs camera, microphone, location, payments and so on.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+
+  # HSTS: browsers will only ever use HTTPS for this domain. Uncomment ONLY
+  # after HTTPS works everywhere on the domain; it cannot be undone quickly.
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+  # index.html is never cached, so visitors get the latest version after an
+  # upload.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
 </IfModule>
 
-# Caching: hashed build files can be cached for a year; index.html never,
-# so visitors always get the latest version after an upload.
+# ---------------------------------------------------------------------------
+# Speed: compression and caching.
+# ---------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain
+</IfModule>
+
+# Hashed build files can be cached for a year.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/css "access plus 1 year"
@@ -36,10 +109,4 @@ Options -Indexes
   ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType video/mp4 "access plus 1 month"
-</IfModule>
-
-<IfModule mod_headers.c>
-  <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-  </FilesMatch>
 </IfModule>
