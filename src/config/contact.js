@@ -13,7 +13,7 @@ export const CONTACT_EMAIL = 'theanshu415@gmail.com'
 // Google Sheets and emails them to you. Paste the URL you get when you deploy
 // google-apps-script/Code.gs (see SETUP_GOOGLE_SHEET.md). It ends in /exec.
 // While it is empty, the form tells visitors to email or call instead.
-export const CONTACT_FORM_ENDPOINT = ''
+export const CONTACT_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxRS8IfM6yfdfsmSJAwUBpo9GrFWFlqlX3OuO8aLujRFyf_A6blyZ_B24WsdcwTW-Ui-g/exec'
 
 // WhatsApp number used by the chat widget, digits only with country code
 // (the format wa.me links need). Currently the same as the phone line.
