@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
 export default function FAQs() {
@@ -92,9 +93,9 @@ export default function FAQs() {
             <p style={{marginTop: 'var(--sp-5)', fontSize: 'var(--text-lg)'}}>
               Reach out to our team directly. We're happy to help with any questions.
             </p>
-            <a href="/contact" className="btn btn-primary" style={{marginTop: 'var(--sp-6)'}}>
+            <Link to="/contact" className="btn btn-primary" style={{marginTop: 'var(--sp-6)'}}>
               Contact Us
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 export default function Gallery() {
   const images = [
     {
@@ -67,9 +68,9 @@ export default function Gallery() {
             <p style={{marginTop: 'var(--sp-5)', fontSize: 'var(--text-lg)'}}>
               Get in touch with our team to learn more and place an order.
             </p>
-            <a href="/contact" className="btn btn-primary" style={{marginTop: 'var(--sp-6)'}}>
+            <Link to="/contact" className="btn btn-primary" style={{marginTop: 'var(--sp-6)'}}>
               Request a Quote
-            </a>
+            </Link>
           </div>
         </div>
       </section>

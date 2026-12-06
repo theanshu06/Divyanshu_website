@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import HeroScene from '../components/HeroScene'
 import StoryVideo from '../components/StoryVideo'
 
@@ -18,11 +19,11 @@ export default function Home() {
               We turn leftover crop residue from local farms into clean-burning biomass pellets and briquettes — dependable fuel for your boiler, fair value for the farmer who grew it.
             </p>
             <div className="btn-row">
-              <a href="/products" className="btn btn-primary">
+              <Link to="/products" className="btn btn-primary">
                 Explore Our Products
                 <span className="btn-arrow">→</span>
-              </a>
-              <a href="/contact" className="btn btn-outline">Talk To Us</a>
+              </Link>
+              <Link to="/contact" className="btn btn-outline">Talk To Us</Link>
             </div>
           </div>
         </div>
@@ -112,7 +113,7 @@ export default function Home() {
                     <span>4000-4200 kcal/kg</span>
                   </div>
                 </div>
-                <a href="/pellets" className="btn btn-primary" style={{marginTop: 'var(--sp-5)'}}>Learn More</a>
+                <Link to="/pellets" className="btn btn-primary" style={{marginTop: 'var(--sp-5)'}}>Learn More</Link>
               </div>
             </div>
 
@@ -138,7 +139,7 @@ export default function Home() {
                     <span>4500-4800 kcal/kg</span>
                   </div>
                 </div>
-                <a href="/briquettes" className="btn btn-primary" style={{marginTop: 'var(--sp-5)'}}>Learn More</a>
+                <Link to="/briquettes" className="btn btn-primary" style={{marginTop: 'var(--sp-5)'}}>Learn More</Link>
               </div>
             </div>
           </div>
@@ -190,9 +191,9 @@ export default function Home() {
             <p style={{marginTop: 'var(--sp-5)', fontSize: 'var(--text-lg)'}}>
               Get in touch with our team to discuss your fuel needs and place an order.
             </p>
-            <a href="/contact" className="btn btn-primary" style={{marginTop: 'var(--sp-6)'}}>
+            <Link to="/contact" className="btn btn-primary" style={{marginTop: 'var(--sp-6)'}}>
               Request a Quote
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 export default function Pellets() {
   return (
     <main>
@@ -88,7 +89,7 @@ export default function Pellets() {
           </div>
 
           <div style={{marginTop: 'var(--sp-7)', textAlign: 'center'}}>
-            <a href="/contact" className="btn btn-primary">Request a Quote</a>
+            <Link to="/contact" className="btn btn-primary">Request a Quote</Link>
           </div>
         </div>
       </section>

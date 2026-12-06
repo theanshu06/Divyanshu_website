@@ -11,12 +11,25 @@ import Briquettes from './pages/Briquettes'
 import Gallery from './pages/Gallery'
 import FAQs from './pages/FAQs'
 import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
 import { createScrollReveal, createCounterAnimation, initParallax, initPointerEffects } from './utils/scrollReveal'
 import './styles.css'
 import './styles/header.css'
 import './styles/footer.css'
 import './styles/pages.css'
 import './App.css'
+
+const SITE_NAME = 'Shree Kuber Gayatri Green Energy'
+const PAGE_TITLES = {
+  '/': `${SITE_NAME} | Biomass Pellets & Briquettes`,
+  '/about': `About Us | ${SITE_NAME}`,
+  '/products': `Products | ${SITE_NAME}`,
+  '/pellets': `Biomass Pellets | ${SITE_NAME}`,
+  '/briquettes': `Biomass Briquettes | ${SITE_NAME}`,
+  '/gallery': `Gallery | ${SITE_NAME}`,
+  '/faqs': `FAQs | ${SITE_NAME}`,
+  '/contact': `Contact Us | ${SITE_NAME}`,
+}
 
 function App() {
   const location = useLocation()
@@ -52,6 +65,9 @@ function App() {
     // position and trip every reveal on the way, firing them all at once.
     window.scrollTo({ top: 0, behavior: 'instant' })
 
+    const path = location.pathname.replace(/\/+$/, '') || '/'
+    document.title = PAGE_TITLES[path] || `Page Not Found | ${SITE_NAME}`
+
     const frame = requestAnimationFrame(() => {
       revealRef.current?.refresh()
       countersRef.current?.refresh()
@@ -74,6 +90,7 @@ function App() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/faqs" element={<FAQs />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </div>
       <Footer />

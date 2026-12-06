@@ -93,7 +93,9 @@ export default function Header() {
           <button 
             className="mobile-toggle"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="site-nav"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {isOpen ? (
@@ -111,7 +113,7 @@ export default function Header() {
             </svg>
           </button>
 
-          <nav className={`nav ${isOpen ? 'is-open' : ''}`}>
+          <nav id="site-nav" className={`nav ${isOpen ? 'is-open' : ''}`}>
             <RouterLink to="/" className="nav-link" onClick={() => setIsOpen(false)}>Home</RouterLink>
             <RouterLink to="/about" className="nav-link" onClick={() => setIsOpen(false)}>About Us</RouterLink>
             <RouterLink to="/products" className="nav-link" onClick={() => setIsOpen(false)}>Products</RouterLink>
@@ -121,7 +123,7 @@ export default function Header() {
             <RouterLink to="/contact" className="nav-link btn btn-primary" onClick={() => setIsOpen(false)}>
               Get a Quote
             </RouterLink>
-            <a href="tel:+917257081803" className="nav-link phone-btn" style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '50%', border: '2px solid currentColor'}}>
+            <a href="tel:+917257081803" className="nav-link phone-btn" aria-label="Call +91 72570 81803" style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '50%', border: '2px solid currentColor'}}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>

@@ -1,6 +1,8 @@
 import { Link as RouterLink } from 'react-router-dom'
 import { CONTACT_EMAIL } from '../config/contact'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -50,7 +52,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="footer-bottom">
-          <p>© 2026 Shree Kuber Gayatri Green Energy Private Limited. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} Shree Kuber Gayatri Green Energy Private Limited. All rights reserved.</p>
           <p>Built for cleaner air and stronger farms.</p>
         </div>
       </div>
