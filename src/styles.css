@@ -1414,11 +1414,12 @@ p.lead {
   position: relative;
 }
 
-/* Frosted header once the page is scrolled */
+/* Solid header once the page is scrolled. It used to be a semi-transparent
+   frosted panel, which let dark sections show through it. */
 .header.scrolled {
-  background: rgba(232, 220, 200, 0.82);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  background: #DFCFB2;
+  border-bottom: 1px solid rgba(36, 26, 17, 0.12);
+  box-shadow: 0 2px 10px rgba(36, 26, 17, 0.12);
 }
 
 /* Reading-progress bar along the bottom edge of the header */

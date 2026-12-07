@@ -9,10 +9,9 @@
   transition: background 0.3s var(--ease);
 }
 
+/* Final colour is set in styles.css (.header.scrolled), which loads later. */
 .header.scrolled {
-  background: #e8dcc8;
-  border-bottom: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: #DFCFB2;
 }
 
 .header.scrolled .logo-text {
@@ -20,7 +19,7 @@
 }
 
 .header.scrolled .logo-subtext {
-  color: #8b7355;
+  color: #6f5a3f;
 }
 
 .header.scrolled .nav-link {
