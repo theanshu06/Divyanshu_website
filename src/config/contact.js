@@ -1,13 +1,16 @@
 /**
- * The address the site shows for enquiries.
+ * The addresses the site shows for enquiries.
  *
- * It appears in more than one place (the Contact page and the footer), so it
- * lives here rather than being typed out in each file — changing this one
- * line changes it everywhere.
+ * They appear in more than one place (the Contact page, the footer and the
+ * chatbot), so they live here rather than being typed out in each file —
+ * changing this list changes them everywhere.
  */
 
-// Temporary: a personal address, to be swapped for the company inbox later.
-export const CONTACT_EMAIL = 'theanshu415@gmail.com'
+// All addresses shown on the site, company inbox first.
+export const CONTACT_EMAILS = ['skg.greenenergy@gmail.com', 'theanshu415@gmail.com']
+
+// The main address, used where only one fits (e.g. the form's error message).
+export const CONTACT_EMAIL = CONTACT_EMAILS[0]
 
 // The Google Apps Script web-app URL that saves contact-form enquiries to
 // Google Sheets and emails them to you. Paste the URL you get when you deploy

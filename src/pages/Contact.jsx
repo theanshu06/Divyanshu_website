@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CONTACT_EMAIL, CONTACT_FORM_ENDPOINT } from '../config/contact'
+import { CONTACT_EMAIL, CONTACT_EMAILS, CONTACT_FORM_ENDPOINT } from '../config/contact'
 
 const FACTORY_ADDRESS = 'Kumarbagh Industrial Area, West Champaran, Bihar 845438'
 
@@ -97,7 +97,9 @@ export default function Contact() {
 
               <div style={{marginBottom: 'var(--sp-6)'}}>
                 <h4 style={{marginBottom: 'var(--sp-2)'}}>Email</h4>
-                <a href={`mailto:${CONTACT_EMAIL}`} style={{color: 'var(--rust-deep)', fontWeight: 600}}>{CONTACT_EMAIL}</a>
+                {CONTACT_EMAILS.map((email) => (
+                  <a key={email} href={`mailto:${email}`} style={{display: 'block', color: 'var(--rust-deep)', fontWeight: 600, overflowWrap: 'anywhere', marginBottom: 'var(--sp-1)'}}>{email}</a>
+                ))}
               </div>
 
               <div style={{marginBottom: 'var(--sp-6)'}}>

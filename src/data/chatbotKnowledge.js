@@ -9,7 +9,7 @@
  * button that opens that page of the site.
  */
 
-import { CONTACT_EMAIL } from '../config/contact'
+import { CONTACT_EMAILS } from '../config/contact'
 
 export const BOT_GREETING =
   "Namaste! 👋 I'm the Gayatri Green Energy assistant. Ask me about our biomass pellets, briquettes, prices, delivery — or chat with our team on WhatsApp."
@@ -87,7 +87,7 @@ export const TOPICS = [
     id: 'contact',
     label: 'Contact & address',
     keywords: ['contact', 'phone', 'number', 'call', 'email', 'mail', 'address', 'location', 'where', 'kahan', 'kaha', 'factory', 'office'],
-    answer: `Phone: +91 72570 81803\nEmail: ${CONTACT_EMAIL}\nFactory: Kumarbagh Industrial Area, West Champaran, Bihar 845438\nOffice: Harsidhi, East Champaran, Bihar 845422`,
+    answer: `Phone: +91 72570 81803\nEmail: ${CONTACT_EMAILS.join(', ')}\nFactory: Kumarbagh Industrial Area, West Champaran, Bihar 845438\nOffice: Harsidhi, East Champaran, Bihar 845422`,
     link: { to: '/contact', label: 'Contact page' },
   },
   {

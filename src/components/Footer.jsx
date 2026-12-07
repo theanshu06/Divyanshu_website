@@ -1,5 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
-import { CONTACT_EMAIL } from '../config/contact'
+import { CONTACT_EMAILS } from '../config/contact'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -45,7 +45,9 @@ export default function Footer() {
               <p><strong>Factory:</strong><br />Kumarbagh Industrial Area,<br />West Champaran, Bihar 845438</p>
               <p><strong>Office:</strong><br />Harsidhi, East Champaran,<br />Bihar 845422</p>
               <a href="tel:+917257081803">+91 72570 81803</a>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              {CONTACT_EMAILS.map((email) => (
+                <a key={email} href={`mailto:${email}`} style={{overflowWrap: 'anywhere'}}>{email}</a>
+              ))}
             </div>
           </div>
         </div>
